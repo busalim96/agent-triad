@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-triad"
+version = "0.2.0"
+description = "Tracker, Predictor, Commander: three agents that share tools and a blackboard and run a mission end to end."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []  # the core is standard library only
+
+[project.urls]
+Repository = "https://github.com/busalim96/agent-triad"
+Changelog = "https://github.com/busalim96/agent-triad/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+live = ["anthropic>=2.14"]
+dev = ["anthropic>=2.14", "pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_triad"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+strict = true
